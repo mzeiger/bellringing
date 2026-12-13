@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Ringing day</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+
+    <style>
+        .flatpickr-day.flatpickr-disabled,
+        .flatpickr-day.flatpickr-disabled:hover {
+            color: #360f0f;
+            text-decoration: line-through;
+        }
+
+        .flatpickr-day:not(.flatpickr-disabled) {
+            border: 1px solid #2c7be5;
+            color: rgb(8, 109, 8);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" id="ringing-day" name="ringing_day" placeholder="Select a date">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script>
+        fetch('loadRingingDays.php')
+            .then((response) => response.json())
+            .then((dates) => {
+                flatpickr('#ringing-day', {
+                    dateFormat: 'Y-m-d',
+                    enable: dates,
+                });
+            });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+
+<html>
+
+<head>
+    <title>Ringers by Date</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+
+    <style>
+        .flatpickr-day.flatpickr-disabled,
+        .flatpickr-day.flatpickr-disabled:hover {
+            color: #360f0f;
+            text-decoration: line-through;
+        }
+
+        .flatpickr-day:not(.flatpickr-disabled) {
+            border: 1px solid #2c7be5;
+            color: rgb(8, 109, 8);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="border: 1px solid black; width:40%; margin:5px; padding:5px;">
+        <h3>Get Ringers on Date</h3>
+        <form action="ringers_on_date.php" method="post">
+            <label for="start_dt">Date (yyyy-mm-dd)</label> &nbsp;
+            <input type="date" id="start_dt" name="start_dt" /> <br /><br />
+
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script>
+        fetch('loadRingingDays.php')
+            .then((response) => response.json())
+            .then((dates) => {
+                flatpickr('#start_dt', {
+                    dateFormat: 'Y-m-d',
+                    enable: dates,
+                });
+            });
+    </script>
+
+
+    <script>
+
+
+    </script>
+
+</body>
+
+</html>

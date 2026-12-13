@@ -34,11 +34,11 @@
     $year = $yearArray[0];
 
     // $dtStr = $_POST["asOfDate"];
-    
-    $sql = "select fname,lname, email, count(0) AS Count from v_schedule_with_phone_administrator where administrator = 0 ";
+
+    $sql = "select fname,lname, email, count(0) AS Count from v_schedule_with_phone_administrator where administrator = 0  and show_in_listing = 1";
     //$sql .= "where ((dt >= (select start_dt from administration)) and ";
     //$sql .= "(dt <= (select end_dt from administration))) and dt <= ? ";
-    $sql .= "group by fname, lname, email order by count(0) desc, lname";
+    $sql .= " group by fname, lname, email order by count(0) desc, lname";
 
     $year = $year . " ";
     $title = "<div><p style='font-weight:bold;font-size:15pt;align-self:center;'>";
@@ -49,7 +49,7 @@
 
         $str = "<tr><td><b>Last Name</b></td><td><b>First Name Name</b></td><td><b>Email</b></td><td><b>Count</b></td></tr>";
         //     $dt = new DateTime($dtStr);
-    
+
         $query = $dbh->prepare($sql);
         $query->execute();
         while ($row = $query->fetch()) {

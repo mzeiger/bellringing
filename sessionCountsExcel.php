@@ -14,7 +14,7 @@ header("Content-disposition: attachment; filename=BellRingingCounts.xls");
 
 require_once 'inc/db_connect.php';
 
-$sql = "select fname, lname, email, count(0) AS Count from v_schedule_with_phone_administrator where administrator = 0  ";
+$sql = "select fname, lname, email, count(0) AS Count from v_schedule_with_phone_administrator where administrator = 0  and show_in_listing = 1 ";
 $sql .= "group by ringer order by count(0) desc, lname";
 try {
     $query = $dbh->prepare($sql);
@@ -31,5 +31,3 @@ try {
     echo "Error Ocurred: " . $ex->getMessage();
     return;
 }
-
-?>
